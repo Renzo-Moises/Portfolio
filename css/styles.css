@@ -604,7 +604,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   min-height: 260px;
   display: grid;
   place-items: center;
-  background: #121212;     /* matches the dark banner thumbnails */
+  background: #0B0F12;     /* same as the SVG thumbnails, so the letterbox blends in */
 }
 
 /* Show the whole thumbnail instead of cropping it to the tall box. */
@@ -920,6 +920,165 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 
 .reveal.is-visible { opacity: 1; transform: none; }
+
+
+/* ============ Case-study page (laparoscopic.html) ============ */
+.case__main { max-width: 860px; padding: 3.5rem 0 4rem; }
+
+.case__back {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+.case__back:hover { color: var(--aqua); }
+
+.case__intro h1 {
+  font-size: clamp(1.8rem, 4.5vw, 2.7rem);
+  margin: 0.3rem 0 1rem;
+}
+
+.case__lead { color: #C3CDD3; font-size: 1.1rem; }
+.case__tech { margin: 1.25rem 0 1.5rem; }
+.case__links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+.btn.is-disabled { opacity: 0.5; pointer-events: none; }
+
+.case__stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin: 3rem 0;
+}
+
+.case__stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.case__stats strong {
+  font-family: var(--mono);
+  font-size: 1.25rem;
+  color: var(--aqua);
+}
+
+.case__stats span { font-size: 0.8rem; color: var(--muted); line-height: 1.4; }
+
+.case__section { margin-top: 3rem; }
+.case__section h2 { font-size: 1.5rem; margin-bottom: 1rem; }
+.case__section h3 { font-size: 1.05rem; margin: 1.75rem 0 0.6rem; color: var(--aqua); }
+.case__section p { color: #C3CDD3; }
+
+.case__list {
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  color: #C3CDD3;
+}
+
+.case__list li { position: relative; padding-left: 1.2rem; }
+
+.case__list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--coral);
+}
+
+/* Five-step pipeline with arrows between steps */
+.pipeline {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.75rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.pipeline li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1rem 0.85rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+}
+
+.pipeline li + li::before {
+  content: '→';
+  position: absolute;
+  left: -0.7rem;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--muted);
+}
+
+.pipeline i { color: var(--aqua); font-size: 1.1rem; }
+.pipeline span { color: var(--muted); font-size: 0.78rem; line-height: 1.4; }
+
+.table-scroll { overflow-x: auto; margin-bottom: 1.5rem; }
+
+.case__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.case__table caption {
+  caption-side: bottom;
+  padding-top: 0.6rem;
+  text-align: left;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.case__table th,
+.case__table td {
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.case__table th[scope="row"],
+.case__table thead th:first-child { text-align: left; font-weight: 500; }
+
+.case__table thead th { color: var(--muted); font-weight: 500; font-size: 0.8rem; }
+.case__table td { font-family: var(--mono); color: #C3CDD3; }
+.case__table td.best { color: var(--aqua); font-weight: 600; }
+
+.notice-box {
+  display: flex;
+  gap: 1rem;
+  padding: 1.25rem 1.4rem;
+  border: 1px solid rgba(255, 114, 96, 0.4);
+  border-left: 4px solid var(--coral);
+  border-radius: var(--radius);
+  background: rgba(255, 114, 96, 0.06);
+}
+
+.notice-box > i { color: var(--coral); font-size: 1.2rem; margin-top: 0.2rem; }
+.notice-box p { margin: 0.4rem 0 0; }
+
+.case__note p { font-size: 0.85rem; color: var(--muted); }
+.case__note i { color: var(--aqua); margin-right: 0.4rem; }
+
+.case__footer-link { margin-top: 3rem; }
+
+@media (max-width: 760px) {
+  .case__stats { grid-template-columns: repeat(2, 1fr); }
+  .pipeline { grid-template-columns: 1fr; }
+  .pipeline li + li::before { content: '↓'; left: 50%; top: -0.4rem; }
+}
 
 
 /* ============ Responsive ============ */

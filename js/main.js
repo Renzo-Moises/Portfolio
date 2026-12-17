@@ -128,6 +128,7 @@ const grid = $('#project-grid');
 const filters = $('#filters');
 
 const linkInfo = {
+  case:   { icon: 'fa-solid fa-book-open', label: 'Case study' },
   live:   { icon: 'fa-solid fa-arrow-up-right-from-square', label: 'Live' },
   code:   { icon: 'fa-brands fa-github', label: 'Code' },
   report: { icon: 'fa-regular fa-file-lines', label: 'Report' }
@@ -136,7 +137,7 @@ const linkInfo = {
 function projectCard(p) {
   const links = (p.links || [])
     .map((l) => `
-      <a href="${l.url}" target="_blank" rel="noopener" class="card__link">
+      <a href="${l.url}"${l.type === 'case' ? '' : ' target="_blank" rel="noopener"'} class="card__link">
         <i class="${linkInfo[l.type].icon}" aria-hidden="true"></i> ${l.label || linkInfo[l.type].label}
       </a>`)
     .join('');
@@ -146,8 +147,8 @@ function projectCard(p) {
     ? `<dl class="card__metrics">${p.metrics.map((m) => `<div><dt>${m.label}</dt><dd>${m.value}</dd></div>`).join('')}</dl>`
     : '';
 
-  // The image links to the most useful destination: live > report > code.
-  const order = ['live', 'report', 'code'];
+  // The image links to the most useful destination: case study > live > report > code.
+  const order = ['case', 'live', 'report', 'code'];
   const main = (p.links || []).slice().sort((a, b) => order.indexOf(a.type) - order.indexOf(b.type))[0];
   const img = `<img src="${p.image}" alt="" loading="lazy">`;
   const badge = p.badge ? `<span class="card__badge">${p.badge}</span>` : '';
@@ -155,7 +156,7 @@ function projectCard(p) {
   return `
     <article class="card${p.featured ? ' card--featured' : ''} reveal" data-category="${p.category}">
       ${main
-        ? `<a href="${main.url}" target="_blank" rel="noopener" class="card__media" tabindex="-1" aria-hidden="true">${img}${badge}</a>`
+        ? `<a href="${main.url}"${main.type === 'case' ? '' : ' target="_blank" rel="noopener"'} class="card__media" tabindex="-1" aria-hidden="true">${img}${badge}</a>`
         : `<div class="card__media">${img}${badge}</div>`}
       <div class="card__body">
         <p class="card__category">${CATEGORIES.find((c) => c.id === p.category).label}</p>
